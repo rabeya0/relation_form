@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 40px auto; padding: 25px; border: 1px solid #ddd; border-radius: 8px;">
+    <h2 style="text-align: center;">{% if job_form.instance.id %}Edit Job{% else %}Post a New Job{% endif %}</h2>
+    <hr>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 15px;">
+            {{ job_form.as_p }}
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" style="flex: 1; background-color: #007bff; color: white; padding: 12px; border: none; border-radius: 5px; cursor: pointer;">
+                {% if job_form.instance.id %}Update Job{% else %}Submit Job{% endif %}
+            </button>
+            <a href="{% url 'Joblist' %}" style="flex: 1; text-align: center; background-color: #6c757d; color: white; padding: 12px; text-decoration: none; border-radius: 5px;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock content %}

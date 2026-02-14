@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 30px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px;">
+    <h2>Add New Profile</h2>
+    <form action="{% url 'add_profile' %}" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <p>
+            <label>Skills:</label><br>
+            <input type="text" name="skills" value={{e_profile.skills}} placeholder="Enter your skills" style="width: 100%; padding: 8px;" required>
+        </p>
+        
+        <p>
+            <label>Experience:</label><br>
+            <input type="text" name="experience" value={{e_profile.experience}} placeholder="Years of experience" style="width: 100%; padding: 8px;" required>
+        </p>
+        
+        <p>
+            <label>Resume (PDF/File):</label><br>
+            <input type="file" name="resume" value={{e_profile.resume}} style="width: 100%; padding: 8px;" required>
+        </p>
+
+        <button type="submit" style="background: green; color: white; padding: 10px 20px; border: none; cursor: pointer;">Save Profile</button>
+        <a href="{% url 'profilelist' %}" style="margin-left: 10px;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

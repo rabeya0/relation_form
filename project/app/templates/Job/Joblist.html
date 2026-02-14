@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="margin: 20px; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>Available Job List</h2>
+        <a href="{% url 'addjob' %}">add job</a>
+        <a href="{% url 'addjob' %}" style="background-color: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px;">Add New Job</a>
+    </div>
+    <br>
+    <table border="1" style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="background-color: #f8f9fa;">
+                <th style="padding: 10px;">Job Title</th>
+                <th style="padding: 10px;">Company</th>
+                <th style="padding: 10px;">Salary</th>
+                <th style="padding: 10px;">Location</th>
+                <th style="padding: 10px;">Posted By</th>
+                <th style="padding: 10px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in job %}
+            <tr>
+                <td style="padding: 10px;">{{ i.title }}</td>
+                <td style="padding: 10px;">{{ i.company_name }}</td>
+                <td style="padding: 10px;">${{ i.salary }}</td>
+                <td style="padding: 10px;">{{ i.location }}</td>
+                <td style="padding: 10px;">{{ i.posted_by.username }}</td>
+                <td style="padding: 10px;">
+                    <a href="{% url 'edit_job' i.id %}" style="color: blue; text-decoration: none; margin-right: 10px;">Edit</a>
+                    <a href="{% url 'delete_job' i.id %}" onclick="return confirm('Delete this job?')" style="color: red; text-decoration: none;">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 20px;">No jobs posted yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock content %}
